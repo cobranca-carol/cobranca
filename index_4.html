@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nota de cobrança · Ana Carolina</title>
+<meta name="claude:search" content="Convite de jantar japonês feito como uma nota de cobrança. A pessoa escolhe cidade, data e a resposta sobre uma lembrança, e depois agenda pelo WhatsApp. Tem visual oriental em tons de laranja, com comidas japonesas caindo pela tela. Parecido com um recibo ou um convite divertido.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --laranja:#FF6A00; --laranja-claro:#FF8A1F; --laranja-esc:#E04E00; --pessego:#FFF2E6;
+  --papel:#FFFFFF; --tinta:#2B1A10; --tinta-suave:#7A5A46;
+  --hanko:#E0332F; --linha:#F3E2D2;
+  --serif:"Shippori Mincho","Hiragino Mincho ProN","Noto Serif JP",Georgia,serif;
+  --sans:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; color:var(--tinta); font-family:var(--sans); line-height:1.55;
+  background:
+    radial-gradient(circle at 50% 100%, transparent 0 38%, rgba(255,255,255,.16) 39% 40%, transparent 41% 55%, rgba(255,255,255,.12) 56% 57%, transparent 58%) 0 0/64px 32px,
+    linear-gradient(160deg,#FFA040 0%,#FF6A00 55%,#F04E00 100%);
+  background-attachment:fixed;
+  padding:32px 14px 64px;
+}
+.chuva{position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:5}
+.chuva span{
+  position:absolute; top:-12vh; will-change:transform;
+  animation:cair linear infinite; opacity:.6; filter:drop-shadow(0 3px 4px rgba(120,40,0,.18));
+}
+@keyframes cair{
+  0%{transform:translate3d(0,-10vh,0) rotate(0deg)}
+  50%{transform:translate3d(var(--bal),55vh,0) rotate(calc(var(--giro)/2))}
+  100%{transform:translate3d(0,115vh,0) rotate(var(--giro))}
+}
+@media (prefers-reduced-motion:reduce){ .chuva{display:none} }
+
+.nota{
+  position:relative; z-index:2; max-width:640px; margin:0 auto; background:var(--papel);
+  border-radius:28px; padding:0 0 30px; overflow:hidden;
+  box-shadow:0 34px 70px -30px rgba(110,35,0,.6), 0 0 0 1px rgba(255,255,255,.4);
+}
+.nota > :not(.topo){margin-left:30px; margin-right:30px}
+@media (max-width:520px){ .nota > :not(.topo){margin-left:18px; margin-right:18px} }
+
+.topo{
+  display:flex; justify-content:space-between; gap:16px; align-items:center;
+  padding:30px 30px 26px; color:#fff;
+  background:
+    radial-gradient(circle at 50% 100%, transparent 0 38%, rgba(255,255,255,.14) 39% 41%, transparent 42%) 0 0/48px 24px,
+    linear-gradient(135deg,var(--laranja-claro) 0%,var(--laranja) 50%,var(--laranja-esc) 100%);
+}
+h1{font-family:var(--serif); font-weight:800; font-size:clamp(1.8rem,6.5vw,2.5rem); line-height:1.05; margin:0; letter-spacing:.02em}
+.kanji{font-size:.95rem; margin:8px 0 0; opacity:.9}
+.selo{
+  flex:none; width:78px; height:78px; border:2px solid #fff; color:#fff; border-radius:16px;
+  display:grid; place-items:center; text-align:center; font-weight:700; font-size:.95rem; line-height:1.15;
+  transform:rotate(-8deg); transition:transform .5s cubic-bezier(.3,1.6,.5,1), background .3s, color .3s;
+  background:rgba(255,255,255,.12);
+}
+.selo.pago{background:#fff; color:var(--laranja-esc); transform:rotate(6deg) scale(1.12)}
+@media (max-width:520px){.topo{padding:24px 18px 22px}}
+
+.dados{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:24px; margin-bottom:6px}
+.dados div{padding:12px 14px; background:var(--pessego); border-radius:14px}
+.dados dt{font-size:.78rem; color:var(--tinta-suave)}
+.dados dd{margin:2px 0 0; font-weight:700}
+.dados .larga{grid-column:1/-1}
+@media (max-width:520px){.dados{grid-template-columns:1fr}}
+
+table{width:calc(100% - 60px); border-collapse:collapse; margin-top:22px; font-size:.95rem}
+@media (max-width:520px){ table{width:calc(100% - 36px)} }
+th{text-align:left; font-weight:500; font-size:.8rem; color:var(--tinta-suave); padding:6px 0; border-bottom:1px solid var(--linha)}
+th:last-child,td:last-child{text-align:right}
+td{padding:12px 0; border-bottom:1px solid var(--linha); vertical-align:top}
+td:last-child{font-weight:700; white-space:nowrap; padding-left:12px}
+td small{display:block; color:var(--tinta-suave)}
+tfoot td{font-weight:800; font-size:1.25rem; border:0; padding-top:16px; color:var(--laranja-esc)}
+
+fieldset{border:0; padding:0; margin-top:32px; min-width:0}
+legend{font-weight:700; font-size:1.15rem; padding:0; margin-bottom:4px; color:var(--tinta)}
+.dica{margin:0 0 12px; font-size:.88rem; color:var(--tinta-suave)}
+.opcoes{display:grid; gap:10px}
+.opcoes.duas{grid-template-columns:1fr 1fr}
+.opcoes.tres{grid-template-columns:repeat(3,1fr)}
+@media (max-width:520px){.opcoes.duas,.opcoes.tres{grid-template-columns:1fr}}
+.op{position:relative}
+.op input{position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer}
+.op span{
+  display:block; height:100%; padding:14px 16px; border:1.5px solid var(--linha); border-radius:16px; background:#FFFAF5;
+  transition:border-color .15s, background .2s, color .2s, transform .15s, box-shadow .2s;
+}
+.op b{display:block; font-size:1.08rem; font-weight:700}
+.op small{color:var(--tinta-suave); font-size:.85rem}
+.op input:hover + span{border-color:var(--laranja)}
+.op input:focus-visible + span{outline:3px solid var(--tinta); outline-offset:2px}
+.op input:checked + span{
+  border-color:transparent; color:#fff; transform:translateY(-2px);
+  background:linear-gradient(135deg,var(--laranja-claro),var(--laranja-esc));
+  box-shadow:0 12px 22px -12px rgba(240,78,0,.75);
+}
+.op input:checked + span small{color:rgba(255,255,255,.9)}
+.op input:checked + span b::after{content:" ✓"}
+
+#rest{margin-top:12px; padding:12px 16px; background:var(--pessego); border-radius:14px; font-size:.95rem}
+#rest[hidden],label.ind[hidden]{display:none}
+label.ind{display:block; margin-top:12px; font-size:.85rem; color:var(--tinta-suave)}
+input[type=text]{
+  width:100%; margin-top:6px; padding:12px 14px; border:1.5px solid var(--linha); border-radius:14px;
+  font:inherit; color:var(--tinta); background:#fff;
+}
+input[type=text]:focus-visible{outline:3px solid var(--laranja); outline-offset:1px; border-color:var(--laranja)}
+
+.aviso{margin-top:12px; margin-bottom:0; font-size:.82rem; color:var(--hanko); font-weight:700}
+
+.ato{margin-top:34px; padding-top:24px; border-top:1px solid var(--linha); text-align:center}
+.agendar,.recusar{
+  display:block; width:100%; font:inherit; font-weight:700; text-align:center; text-decoration:none;
+  border-radius:999px; cursor:pointer; transition:transform .15s, box-shadow .2s, opacity .2s, background .2s;
+}
+.agendar{
+  padding:17px 20px; font-size:1.2rem; color:#fff; border:0;
+  background:linear-gradient(135deg,#FF8A1F 0%,#F25500 100%);
+  box-shadow:0 14px 28px -12px rgba(240,78,0,.8);
+}
+.agendar:hover{transform:translateY(-2px); box-shadow:0 18px 32px -12px rgba(240,78,0,.9)}
+.agendar:active{transform:translateY(1px)}
+.agendar[aria-disabled="true"]{opacity:.4; cursor:not-allowed; box-shadow:none; transform:none}
+.agendar:focus-visible,.recusar:focus-visible{outline:3px solid var(--tinta); outline-offset:3px}
+.recusar{margin-top:12px; padding:13px 20px; font-size:1rem; color:var(--tinta-suave); background:#fff; border:1.5px solid var(--linha)}
+.recusar:hover{background:var(--pessego)}
+.panda{position:fixed; z-index:20; line-height:0; pointer-events:none; filter:drop-shadow(0 4px 4px rgba(60,20,0,.35))}
+.panda svg{display:block; width:104px; height:107px; transform-origin:50% 100%; animation:bamba .56s ease-in-out infinite}
+.panda .pe,.panda .pd{transform-box:fill-box; transform-origin:50% 0; animation:passo .56s ease-in-out infinite}
+.panda .pd{animation-delay:-.28s}
+.panda.parado svg,.panda.parado .pe,.panda.parado .pd{animation-play-state:paused}
+@keyframes passo{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes bamba{0%,100%{transform:rotate(-4deg) translateY(0)}25%,75%{transform:rotate(0deg) translateY(-3px)}50%{transform:rotate(4deg) translateY(0)}}
+#status{min-height:1.4em; margin:14px 0 0; font-size:.9rem; color:var(--tinta-suave)}
+#planob{margin:6px 0 0; font-size:.9rem}
+#planob a{color:var(--laranja-esc); font-weight:700}
+.rodape{margin-top:22px; margin-bottom:0; font-size:.78rem; color:var(--tinta-suave); text-align:center}
+</style>
+</head>
+<body>
+
+<div class="chuva" id="chuva" aria-hidden="true"></div>
+
+<main class="nota">
+  <header class="topo">
+    <div>
+      <h1>Nota de cobrança</h1>
+      <p class="kanji">請求書 · jantar japonês</p>
+    </div>
+    <div class="selo" id="selo" aria-hidden="true">A<br>pagar</div>
+  </header>
+
+  <dl class="dados">
+    <div><dt>Nota nº</dt><dd>0001/2026</dd></div>
+    <div><dt>Emitida em</dt><dd id="emissao">18/12/2026</dd></div>
+    <div class="larga"><dt>Responsável pela nota</dt><dd>Lucas Milaré de Oliveira</dd></div>
+    <div class="larga"><dt>Devedora</dt><dd>Ana Carolina Maran Cavallieri</dd></div>
+    <div class="larga"><dt>Motivo</dt><dd>Aposta perdida: o Palmeiras foi eliminado do Mundial de Clubes</dd></div>
+  </dl>
+
+  <table>
+    <thead><tr><th>Descrição</th><th>Valor</th></tr></thead>
+    <tbody>
+      <tr><td>Jantar japonês para duas pessoas<small>Quitação integral da aposta</small></td><td>1 jantar</td></tr>
+      <tr><td>Deslocamento<small>Qualquer meio de transporte. A responsabilidade fica por conta do cobrador da aposta.</small></td><td>Por conta do cobrador</td></tr>
+      <tr><td>Custo de tudo<small>Todas as despesas do jantar ficam por conta do cobrador da aposta.</small></td><td>Por conta do cobrador</td></tr>
+    </tbody>
+    <tfoot><tr><td>Total a pagar</td><td>1 jantar</td></tr></tfoot>
+  </table>
+  <p class="aviso" style="font-size:.95rem;text-align:center;margin-top:14px">AS CONDIÇÕES CITADAS NA DESCRIÇÃO NÃO SÃO NEGOCIÁVEIS.</p>
+
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>Onde será o pagamento?</legend>
+      <p class="dica">Escolha a cidade.</p>
+      <div class="opcoes duas">
+        <label class="op"><input type="radio" name="cidade" value="Marília"><span><b>Marília</b><small>Restaurante Oriental</small></span></label>
+        <label class="op"><input type="radio" name="cidade" value="Tupã"><span><b>Tupã</b><small>Restaurante Tio Panda</small></span></label>
+      </div>
+      <div id="rest" hidden></div>
+      <label class="ind" id="indbox" for="ind" hidden>Prefere outro lugar em Tupã? Indicações são aceitas (opcional)
+        <input type="text" id="ind" maxlength="80" placeholder="Nome do restaurante">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Quando vence?</legend>
+      <p class="dica">Semana do Ano Novo, na primeira ou na segunda semana de janeiro.</p>
+      <div class="opcoes tres">
+        <label class="op"><input type="radio" name="data" value="29/12 (terça-feira)"><span><b>29/12</b><small>Terça-feira, antes da virada</small></span></label>
+        <label class="op"><input type="radio" name="data" value="07/01 (quinta-feira)"><span><b>07/01</b><small>Quinta-feira, primeira semana</small></span></label>
+        <label class="op"><input type="radio" name="data" value="13/01 (quarta-feira)"><span><b>13/01</b><small>Quarta-feira, segunda semana</small></span></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Se eu levar uma lembrança ou presente, você recebe com…</legend>
+      <p class="dica">Só há duas respostas aceitas.</p>
+      <div class="opcoes duas">
+        <label class="op"><input type="radio" name="presente" value="Sim"><span><b>Sim</b></span></label>
+        <label class="op"><input type="radio" name="presente" value="Claro"><span><b>Claro</b></span></label>
+      </div>
+      <p class="aviso">“Não precisava” e qualquer outra resposta estão expressamente descartadas.</p>
+    </fieldset>
+
+    <div class="ato">
+      <a id="agendar" class="agendar" href="#" target="_blank" rel="noopener" role="button" aria-disabled="true">Agendar pagamento</a>
+      <button type="button" id="recusar" class="recusar">Recusar pagamento</button>
+      <p id="status" role="status" aria-live="polite">Escolha a cidade, a data e a resposta sobre a lembrança.</p>
+      <p id="planob" hidden>Se o WhatsApp não abriu, <a id="linkb" href="#" target="_top">toque aqui</a>.</p>
+    </div>
+  </form>
+
+  <p class="rodape">Esta nota não aceita contestação. Quem perde paga, e o pagamento é com sashimi.</p>
+</main>
+
+<script>
+(function(){
+  var WHATS = "5518998019530";
+  var NOME  = "Ana Carolina Maran Cavallieri";
+  var REST  = {"Marília":"Oriental","Tupã":"Tio Panda"};
+
+  /* data de emissão = dia em que a página é aberta */
+  var hoje = new Date();
+  var dd = String(hoje.getDate()).padStart(2, "0");
+  var mm = String(hoje.getMonth() + 1).padStart(2, "0");
+  document.getElementById("emissao").textContent = dd + "/" + mm + "/" + hoje.getFullYear();
+
+  /* chuva de comida japonesa */
+  var comidas = ["🍣","🍱","🍙","🍤","🍥","🥟","🍡","🍜","🍘","🍢","🥢","🍵"];
+  var chuva = document.getElementById("chuva");
+  for (var i = 0; i < 20; i++) {
+    var s = document.createElement("span");
+    s.textContent = comidas[i % comidas.length];
+    s.style.left = (Math.random() * 96) + "vw";
+    s.style.fontSize = (16 + Math.random() * 16) + "px";
+    s.style.animationDuration = (15 + Math.random() * 10) + "s";
+    s.style.animationDelay = (-Math.random() * 25) + "s";
+    s.style.setProperty("--bal", (Math.random() * 80 - 40) + "px");
+    s.style.setProperty("--giro", (Math.random() > .5 ? 1 : -1) * (90 + Math.random() * 180) + "deg");
+    chuva.appendChild(s);
+  }
+
+  var form = document.getElementById("form");
+  var btn = document.getElementById("agendar");
+  var status = document.getElementById("status");
+  var rest = document.getElementById("rest");
+  var selo = document.getElementById("selo");
+  var ind = document.getElementById("ind");
+  var indbox = document.getElementById("indbox");
+
+  function val(n){ var c = form.querySelector('input[name="'+n+'"]:checked'); return c ? c.value : ""; }
+
+  var planob = document.getElementById("planob");
+  var linkb = document.getElementById("linkb");
+
+  function montarUrl(){
+    var cidade = val("cidade"), data = val("data"), pres = val("presente");
+    if (!cidade || !data || !pres) { return ""; }
+    var extra = cidade === "Tupã" ? ind.value.trim() : "";
+    var linhas = [
+      "🧾 *Nota de cobrança nº 0001/2026*",
+      "Devedora: " + NOME,
+      "Aposta paga: Palmeiras eliminado do Mundial de Clubes",
+      "",
+      "📍 Cidade: " + cidade + " (" + REST[cidade] + ")",
+      "📅 Data: " + data,
+      "🎁 Lembrança ou presente: recebo com " + pres
+    ];
+    if (extra) { linhas.push("💡 Indicação de outro lugar: " + extra); }
+    linhas.push("", "Pagamento agendado. 🍣");
+    return "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(linhas.join("\n"));
+  }
+
+  function atualizar(){
+    var cidade = val("cidade");
+    if (cidade) {
+      rest.hidden = false;
+      rest.textContent = "Em " + cidade + ", a sugestão é o " + REST[cidade] + ".";
+    }
+    var tupa = cidade === "Tupã";
+    indbox.hidden = !tupa;
+    if (!tupa) { ind.value = ""; }
+    var url = montarUrl();
+    var ok = !!url;
+    btn.setAttribute("aria-disabled", ok ? "false" : "true");
+    btn.href = ok ? url : "#";
+    linkb.href = btn.href;
+    selo.classList.toggle("pago", ok);
+    selo.innerHTML = ok ? "Pronto<br>p/ pagar" : "A<br>pagar";
+    status.textContent = ok ? "Tudo certo. Falta só agendar." : "Escolha a cidade, a data e a resposta sobre a lembrança.";
+  }
+  form.addEventListener("change", atualizar);
+  ind.addEventListener("input", atualizar);
+  form.addEventListener("submit", function(e){ e.preventDefault(); });
+
+  /* o link abre o WhatsApp direto, sem depender de pop-up */
+  btn.addEventListener("click", function(e){
+    if (btn.getAttribute("aria-disabled") === "true") {
+      e.preventDefault();
+      status.textContent = "Antes de agendar, escolha a cidade, a data e a resposta sobre a lembrança.";
+      return;
+    }
+    atualizar();
+    status.textContent = "Abrindo o WhatsApp. É só tocar em enviar.";
+    planob.hidden = false;
+  });
+
+  /* recusar pagamento: um panda leva o botão embora */
+  var recusar = document.getElementById("recusar");
+  var levando = false;
+  var PANDA_SVG = '<svg viewBox="0 -14 130 134" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="pf" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#FBF6F1"/><stop offset="1" stop-color="#E9DED5"/></radialGradient><linearGradient id="bb" x1="0" x2="1"><stop offset="0" stop-color="#5FA43E"/><stop offset=".45" stop-color="#B2E08A"/><stop offset="1" stop-color="#4F9233"/></linearGradient><radialGradient id="pk" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#4A3D39"/><stop offset="1" stop-color="#2E2624"/></radialGradient></defs><ellipse cx="60" cy="114" rx="32" ry="3.5" fill="rgba(60,20,0,.16)"/><g transform="rotate(43 66 51)"><path d="M70 -6 Q86 -16 96 -8 Q84 -2 70 -6Z" fill="#8FCB66"/><path d="M70 4 Q84 2 90 10 Q78 12 70 4Z" fill="#7DBF5A"/><path d="M62 -2 Q48 -10 46 -20 Q58 -14 62 -2Z" fill="#9AD472"/><rect x="61.5" y="-11" width="9.5" height="124" rx="4.75" fill="url(#bb)"/><rect x="60.5" y="18" width="11.5" height="3.2" rx="1.6" fill="#447F2B"/><rect x="60.5" y="50" width="11.5" height="3.2" rx="1.6" fill="#447F2B"/><rect x="60.5" y="82" width="11.5" height="3.2" rx="1.6" fill="#447F2B"/></g><circle cx="86" cy="84" r="5.5" fill="#fff" stroke="#3A2E2A" stroke-width="1.6"/><g class="pd"><rect x="65" y="92" width="19" height="21" rx="9.5" fill="url(#pk)"/><ellipse cx="74.5" cy="110" rx="5.5" ry="2.2" fill="#5A4B46"/></g><ellipse cx="60" cy="87" rx="27" ry="22" fill="url(#pf)" stroke="#3A2E2A" stroke-width="1.8"/><path d="M40 74 Q58 64 78 72 Q74 82 62 84 Q48 86 38 82Z" fill="url(#pk)"/><g class="pe"><rect x="38" y="92" width="19" height="21" rx="9.5" fill="url(#pk)"/><ellipse cx="47.5" cy="110" rx="5.5" ry="2.2" fill="#5A4B46"/></g><path d="M62 80 Q50 86 40 81" stroke="#2E2624" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="38" cy="80" r="7.5" fill="url(#pk)"/><path d="M33.5 77.5 Q36 76 38.5 77.5 M33 81.5 Q35.5 80 38 81.5" stroke="#5A4B46" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cx="28" cy="24" r="10.5" fill="url(#pk)"/><circle cx="28.5" cy="24.5" r="5" fill="#5A4B46"/><circle cx="71" cy="22" r="10.5" fill="url(#pk)"/><circle cx="70.5" cy="22.5" r="5" fill="#5A4B46"/><ellipse cx="49" cy="47" rx="32" ry="28" fill="url(#pf)" stroke="#3A2E2A" stroke-width="1.8"/><ellipse cx="35.5" cy="49" rx="7.5" ry="9.8" fill="#2E2624" transform="rotate(38 35.5 49)"/><ellipse cx="60.5" cy="48" rx="7.5" ry="9.8" fill="#2E2624" transform="rotate(-38 60.5 48)"/><circle cx="36.5" cy="48" r="4.6" fill="#120C0B"/><circle cx="59.5" cy="47" r="4.6" fill="#120C0B"/><circle cx="38" cy="46.3" r="1.8" fill="#fff"/><circle cx="61" cy="45.3" r="1.8" fill="#fff"/><circle cx="35.4" cy="49.6" r=".8" fill="#fff"/><circle cx="58.4" cy="48.6" r=".8" fill="#fff"/><ellipse cx="28" cy="60" rx="5" ry="3" fill="#FF8C98" opacity=".5"/><ellipse cx="69" cy="59" rx="5" ry="3" fill="#FF8C98" opacity=".5"/><ellipse cx="48" cy="59.5" rx="9" ry="6.5" fill="#fff"/><path d="M44.6 56.4 Q48 54.6 51.4 56.4 Q50.6 59.6 48 59.8 Q45.4 59.6 44.6 56.4Z" fill="#2E2624"/><ellipse cx="47" cy="56.2" rx="1.2" ry=".6" fill="#fff" opacity=".6"/><path d="M44 61.6 Q46 64 48 61.4 Q50 64 52 61.6" stroke="#2E2624" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>';
+  recusar.addEventListener("click", function(){
+    if (levando) { return; }
+    levando = true;
+    var r = recusar.getBoundingClientRect();
+    function fim(){
+      recusar.hidden = true;
+      status.textContent = "O panda levou o botão de recusar. A aposta continua valendo.";
+    }
+    var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduz || !recusar.animate) { fim(); return; }
+    var panda = document.createElement("span");
+    panda.className = "panda";
+    panda.innerHTML = PANDA_SVG;
+    panda.setAttribute("aria-hidden", "true");
+    panda.style.top = (r.top + r.height / 2 - 62) + "px";
+    panda.style.left = "0px";
+    document.body.appendChild(panda);
+    var alvo = r.left + r.width * 0.7;
+    var chega = panda.animate(
+      [{transform: "translateX(" + (window.innerWidth + 60) + "px)"}, {transform: "translateX(" + alvo + "px)"}],
+      {duration: Math.min(4200, Math.max(2200, (window.innerWidth + 60 - alvo) * 7)), easing: "linear", fill: "forwards"}
+    );
+    chega.onfinish = function(){
+      panda.classList.add("parado");
+      setTimeout(function(){ panda.classList.remove("parado"); levar(); }, 600);
+    };
+    function levar(){
+      var dist = r.right + 120;
+      var opts = {duration: 2800, easing: "linear", fill: "forwards"};
+      recusar.animate(
+        [{transform: "translateX(0) rotate(0deg)"}, {transform: "translateX(" + (-dist) + "px) rotate(-10deg)"}],
+        opts
+      );
+      panda.animate(
+        [{transform: "translateX(" + alvo + "px)"}, {transform: "translateX(" + (alvo - dist) + "px)"}],
+        opts
+      ).onfinish = function(){ panda.remove(); fim(); };
+    };
+  });
+})();
+</script>
+</body>
+</html>
